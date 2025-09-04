@@ -3,14 +3,17 @@ import { useState, useMemo } from 'react';
 import type { NormalizedReview } from '@/lib/types';
 
 export type FiltersState = {
-  channel: string;      // '', 'airbnb', 'booking', ...
-  category: string;     // '', 'cleanliness', ...
-  minRating: number;    // 0..5
+  channel: string;
+  category: string;
+  minRating: number;
   sort: 'date_desc' | 'date_asc' | 'rating_desc' | 'rating_asc';
-  q: string;            // text search
+  q: string;
 };
 
-export default function Filters({ reviews, onChange }: {
+export default function Filters({
+  reviews,
+  onChange,
+}: {
   reviews: NormalizedReview[];
   onChange: (f: FiltersState) => void;
 }) {
@@ -19,13 +22,18 @@ export default function Filters({ reviews, onChange }: {
     category: '',
     minRating: 0,
     sort: 'date_desc',
-    q: ''
+    q: '',
   });
 
-  const channels = useMemo(() => Array.from(new Set(reviews.map(r => r.channel).filter(Boolean))), [reviews]);
+  const channels = useMemo(
+    () => Array.from(new Set(reviews.map((r) => r.channel).filter(Boolean))),
+    [reviews]
+  );
   const categories = useMemo(() => {
     const set = new Set<string>();
-    reviews.forEach(r => Object.keys(r.categories ?? {}).forEach(c => set.add(c)));
+    reviews.forEach((r) =>
+      Object.keys(r.categories ?? {}).forEach((c) => set.add(c))
+    );
     return Array.from(set);
   }, [reviews]);
 
@@ -43,28 +51,52 @@ export default function Filters({ reviews, onChange }: {
         value={state.q}
         onChange={(e) => update('q', e.target.value)}
       />
-      <select className="border rounded-lg px-3 py-2"
-              value={state.channel} onChange={e => update('channel', e.target.value)}>
+      <select
+        className="border rounded-lg px-3 py-2"
+        value={state.channel}
+        onChange={(e) => update('channel', e.target.value)}
+      >
         <option value="">All channels</option>
-        {channels.map(c => <option key={c} value={c}>{c}</option>)}
+        {channels.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
       </select>
-      <select className="border rounded-lg px-3 py-2"
-              value={state.category} onChange={e => update('category', e.target.value)}>
+      <select
+        className="border rounded-lg px-3 py-2"
+        value={state.category}
+        onChange={(e) => update('category', e.target.value)}
+      >
         <option value="">All categories</option>
-        {categories.map(c => <option key={c} value={c}>{c}</option>)}
+        {categories.map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
       </select>
-      <select className="border rounded-lg px-3 py-2"
-              value={state.sort} onChange={e => update('sort', e.target.value as any)}>
+      <select
+        className="border rounded-lg px-3 py-2"
+        value={state.sort}
+        onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+          update('sort', e.target.value as FiltersState['sort'])
+        }
+      >
         <option value="date_desc">Newest</option>
         <option value="date_asc">Oldest</option>
         <option value="rating_desc">Rating ↓</option>
         <option value="rating_asc">Rating ↑</option>
       </select>
       <div className="flex items-center gap-2">
-        <input type="range" min={0} max={5} step={0.5}
-               value={state.minRating}
-               onChange={e => update('minRating', Number(e.target.value))}
-               className="w-full"/>
+        <input
+          type="range"
+          min={0}
+          max={5}
+          step={0.5}
+          value={state.minRating}
+          onChange={(e) => update('minRating', Number(e.target.value))}
+          className="w-full"
+        />
         <span className="text-sm text-gray-600 w-20">Min: {state.minRating}</span>
       </div>
     </div>
