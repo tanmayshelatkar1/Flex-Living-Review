@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* optional tweaks */
+body {
+  @apply bg-gray-50 text-gray-900;
+}

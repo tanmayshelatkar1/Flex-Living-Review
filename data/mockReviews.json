@@ -1,0 +1,53 @@
+[
+  {
+    "id": 7453,
+    "type": "host-to-guest",
+    "status": "published",
+    "rating": null,
+    "publicReview": "Shane and family are wonderful! Would definitely host again :)",
+    "reviewCategory": [
+      { "category": "cleanliness", "rating": 10 },
+      { "category": "communication", "rating": 10 },
+      { "category": "respect_house_rules", "rating": 10 }
+    ],
+    "submittedAt": "2020-08-21 22:45:14",
+    "guestName": "Shane Finkelstein",
+    "listingName": "2B N1 A - 29 Shoreditch Heights",
+    "listingId": "2B-N1-A",
+    "channel": "airbnb"
+  },
+  {
+    "id": 7454,
+    "type": "guest-to-host",
+    "status": "published",
+    "rating": 9.0,
+    "publicReview": "Great location, spotless flat, responsive host.",
+    "reviewCategory": [
+      { "category": "cleanliness", "rating": 9 },
+      { "category": "communication", "rating": 10 },
+      { "category": "location", "rating": 10 }
+    ],
+    "submittedAt": "2020-09-02 10:15:00",
+    "guestName": "Alex",
+    "listingName": "3C Soho Loft",
+    "listingId": "3C-SOHO",
+    "channel": "booking"
+  },
+  {
+    "id": 7455,
+    "type": "guest-to-host",
+    "status": "published",
+    "rating": 7.5,
+    "publicReview": "Nice stay overall. Noise from street at night.",
+    "reviewCategory": [
+      { "category": "cleanliness", "rating": 8 },
+      { "category": "communication", "rating": 8 },
+      { "category": "location", "rating": 7 }
+    ],
+    "submittedAt": "2020-10-12 08:30:00",
+    "guestName": "Taylor",
+    "listingName": "3C Soho Loft",
+    "listingId": "3C-SOHO",
+    "channel": "airbnb"
+  }
+]
